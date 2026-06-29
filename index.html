@@ -1,41 +1,1319 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Tennis Game</title>
   <style>
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
+      margin: 0;
+      min-height: 100vh;
       font-family: Arial, sans-serif;
-      background: #101820;
       color: white;
-      text-align: center;
-      padding: 50px;
+      background:
+        radial-gradient(circle at top left, rgba(0,255,153,.22), transparent 34%),
+        radial-gradient(circle at top right, rgba(46,105,255,.22), transparent 32%),
+        linear-gradient(135deg, #07170d, #101820 55%, #06110a);
+    }
+
+    .page {
+      width: min(1100px, 94vw);
+      margin: 0 auto;
+      padding: 28px 0 40px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: .5px;
+      color: #00ff99;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      opacity: .9;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap: 24px;
+      align-items: center;
+      margin-bottom: 28px;
+    }
+
+    .hero-card, .info-card, .game-card {
+      background: rgba(31,41,51,.86);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 22px;
+      box-shadow: 0 22px 45px rgba(0,0,0,.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .hero-card {
+      padding: 34px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(0,255,153,.14);
+      color: #00ff99;
+      border: 1px solid rgba(0,255,153,.35);
+      padding: 8px 12px;
+      border-radius: 999px;
+      font-weight: bold;
+      font-size: 14px;
+      margin-bottom: 12px;
     }
 
     h1 {
+      margin: 0 0 14px;
+      font-size: clamp(34px, 6vw, 64px);
+      line-height: .95;
+      letter-spacing: -1.5px;
+    }
+
+    .hero-card p {
+      margin: 0 0 22px;
+      font-size: 18px;
+      line-height: 1.55;
+      opacity: .92;
+    }
+
+    .play-link {
+      display: inline-block;
+      background: #00ff99;
+      color: #07170d;
+      padding: 14px 20px;
+      border-radius: 14px;
+      font-size: 18px;
+      font-weight: 900;
+      text-decoration: none;
+      box-shadow: 0 12px 24px rgba(0,255,153,.18);
+    }
+
+    .info-card {
+      padding: 24px;
+    }
+
+    .info-card h2 {
+      margin: 0 0 12px;
       color: #00ff99;
     }
 
-    .box {
-      background: #1f2933;
-      padding: 30px;
-      border-radius: 15px;
-      max-width: 600px;
-      margin: auto;
+    .info-card ul {
+      margin: 0;
+      padding-left: 20px;
+      line-height: 1.9;
     }
 
-    a {
-      color: #00ff99;
-      font-size: 20px;
+    .game-card {
+      padding: 18px;
+      text-align: center;
+    }
+
+    .game-title {
+      margin: 6px 0 14px;
+      font-size: 30px;
+      letter-spacing: 1px;
+    }
+
+    canvas {
+      touch-action: none;
+      width: 100%;
+      max-width: 920px;
+      height: auto;
+      border: 4px solid white;
+      border-radius: 18px;
+      background: #166b35;
+      box-shadow: 0 22px 45px rgba(0,0,0,.4);
+    }
+
+    .help {
+      margin: 14px auto 0;
+      max-width: 920px;
+      font-size: 15px;
+      line-height: 1.5;
+      opacity: .95;
+    }
+
+    .mobile {
+      margin-top: 14px;
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    button {
+      touch-action: none;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-weight: bold;
+      font-size: 15px;
+      cursor: pointer;
+      color: #112013;
+      background: white;
+    }
+
+    button:active { transform: translateY(2px); }
+
+    footer {
+      text-align: center;
+      opacity: .75;
+      margin-top: 18px;
+      font-size: 14px;
+    }
+
+    @media (max-width: 800px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
 <body>
+  <main class="page">
+    <nav class="nav">
+      <div class="logo">🎾 Tennis Game</div>
+      <a href="#play">Play Game</a>
+    </nav>
 
-  <div class="box">
-    <h1>Welcome to My Tennis Game</h1>
-    <p>This is my first website hosted on GitHub Pages.</p>
-    <a href="#">Play Game Coming Soon</a>
-  </div>
+    <section class="hero">
+      <div class="hero-card">
+        <span class="badge">Free GitHub Pages Website</span>
+        <h1>Welcome to My Tennis Game</h1>
+        <p>
+          This is my first website hosted on GitHub Pages. Move your player,
+          swipe to hit the ball, beat the CPU, and win the match.
+        </p>
+        <a class="play-link" href="#play">Start Playing</a>
+      </div>
 
+      <div class="info-card">
+        <h2>How to Play</h2>
+        <ul>
+          <li>Move with Arrow Keys or W/A/S/D.</li>
+          <li>Serve with Space or swipe up.</li>
+          <li>Use swipe to aim your shots.</li>
+          <li>First player to 5 games wins.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="play" class="game-card">
+      <h2 class="game-title">2D Tennis Rally</h2>
+      <canvas id="game" width="920" height="560" tabindex="0"></canvas>
+      <div class="help">
+        Move: <b>Arrow Keys</b> or <b>W/A/S/D</b> · Serve: <b>Space</b> · Rally hit: <b>automatic after bounce</b> · Ball drops faster · Fixed scoring: out/miss points go to the correct player · Restart: <b>R</b><br>
+        Win points, win games. First player to <b>5 games</b> wins the match.
+      </div>
+      <div class="mobile">
+        <button id="left">←</button>
+        <button id="up">↑</button>
+        <button id="hit">Tap Serve</button>
+        <button id="down">↓</button>
+        <button id="right">→</button>
+        <button id="restart">Restart</button>
+      </div>
+    </section>
+
+    <footer>Built with HTML, CSS, JavaScript, and GitHub Pages.</footer>
+  </main>
+
+<script>
+const canvas = document.getElementById("game");
+const ctx = canvas.getContext("2d");
+
+const keys = {};
+const court = { x: 95, y: 45, w: 730, h: 455 };
+const netY = court.y + court.h / 2;
+
+let player, ai, ball, score, state, server, message, matchOver, aiServeTimer;
+let swipe = {
+  active: false,
+  startX: 0,
+  startY: 0,
+  currentX: 0,
+  currentY: 0,
+  queued: null
+};
+
+let slowMo = {
+  active: false,
+  factor: 1,
+  meter: 0
+};
+
+let rally = {
+  frames: 0
+};
+
+function resetMatch() {
+  player = {
+    x: court.x + court.w / 2,
+    y: court.y + court.h + 22,
+    r: 18,
+    baseSpeed: 6.2,
+    speed: 6.2,
+    stamina: 1,
+    swingTimer: 0,
+    color: "#2e69ff",
+    name: "YOU"
+  };
+
+  ai = {
+    x: court.x + court.w / 2,
+    y: court.y - 10,
+    r: 18,
+    baseSpeed: 5.2,
+    speed: 5.2,
+    stamina: 1,
+    swingTimer: 0,
+    color: "#ff3b3b",
+    name: "CPU"
+  };
+
+  score = {
+    playerPoints: 0,
+    aiPoints: 0,
+    playerGames: 0,
+    aiGames: 0
+  };
+
+  server = "player";
+  matchOver = false;
+  aiServeTimer = 0;
+  resetPoint("Swipe up to serve, or press Space.");
+}
+
+function resetPoint(text) {
+  state = "serve";
+  message = text || "";
+
+  // Stamina resets between points.
+  rally.frames = 0;
+  player.stamina = 1;
+  ai.stamina = 1;
+  player.speed = player.baseSpeed;
+  ai.speed = ai.baseSpeed;
+
+  if (server === "player") {
+    ball = {
+      x: player.x,
+      y: player.y - 28,
+      r: 8,
+      vx: 0,
+      vy: 0,
+      spin: 0,
+      z: 0,
+      vz: 0,
+      trail: [],
+      lastHitBy: null,
+      shotOwner: null,
+      shotBouncedIn: false,
+      landingChecked: false
+    };
+  } else {
+    ball = {
+      x: ai.x,
+      y: ai.y + 28,
+      r: 8,
+      vx: 0,
+      vy: 0,
+      spin: 0,
+      z: 0,
+      vz: 0,
+      trail: [],
+      lastHitBy: null,
+      shotOwner: null,
+      shotBouncedIn: false,
+      landingChecked: false
+    };
+    aiServeTimer = 65;
+    message = "Computer serving automatically...";
+  }
+}
+
+function pointName(points) {
+  return ["0", "15", "30", "40"][points] || "AD";
+}
+
+function scoreText() {
+  if (score.playerPoints >= 3 && score.aiPoints >= 3) {
+    if (score.playerPoints === score.aiPoints) return "DEUCE";
+    return score.playerPoints > score.aiPoints ? "ADV YOU" : "ADV CPU";
+  }
+  return `${pointName(score.playerPoints)} - ${pointName(score.aiPoints)}`;
+}
+
+function opponentOf(playerName) {
+  return playerName === "player" ? "ai" : "player";
+}
+
+function startShot(owner) {
+  ball.lastHitBy = owner;
+  ball.shotOwner = owner;
+  ball.shotBouncedIn = false;
+  ball.landingChecked = false;
+}
+
+function awardOutPoint() {
+  // Shot landed out, so the hitter loses.
+  if (!ball.shotOwner) return;
+  addPoint(opponentOf(ball.shotOwner));
+}
+
+function awardReceiverMissPoint() {
+  // Shot already bounced in and receiver missed, so hitter wins.
+  // If it never bounced in, it was going out, so hitter loses.
+  if (!ball.shotOwner) return;
+  addPoint(ball.shotBouncedIn ? ball.shotOwner : opponentOf(ball.shotOwner));
+}
+
+function updateAISpeed() {
+  // The computer gets gradually faster after each completed game.
+  // Stamina still lowers the active speed during long rallies.
+  const completedGames = score.playerGames + score.aiGames;
+  ai.baseSpeed = Math.min(8.0, 5.2 + completedGames * 0.55);
+  ai.speed = ai.baseSpeed;
+}
+
+function addPoint(winner) {
+  if (matchOver) return;
+
+  if (winner === "player") score.playerPoints++;
+  else score.aiPoints++;
+
+  const p = score.playerPoints;
+  const a = score.aiPoints;
+
+  if ((p >= 4 || a >= 4) && Math.abs(p - a) >= 2) {
+    if (p > a) {
+      score.playerGames++;
+      message = "You won the game!";
+    } else {
+      score.aiGames++;
+      message = "Computer won the game.";
+    }
+
+    score.playerPoints = 0;
+    score.aiPoints = 0;
+
+    if (score.playerGames >= 5 || score.aiGames >= 5) {
+      matchOver = true;
+      state = "over";
+      message = score.playerGames > score.aiGames ? "MATCH WINNER: YOU!" : "MATCH WINNER: COMPUTER";
+      return;
+    }
+
+    server = server === "player" ? "ai" : "player";
+    updateAISpeed();
+  } else {
+    message = winner === "player" ? "Point for YOU!" : "Point for CPU.";
+    server = winner === "player" ? "ai" : "player";
+  }
+
+  resetPoint(message);
+}
+
+function staminaSpeedMultiplier(p) {
+  // 1.0 stamina = full speed. 0.0 stamina = much slower, but still playable.
+  return 0.48 + p.stamina * 0.52;
+}
+
+function updateStamina() {
+  if (state !== "play" || matchOver) return;
+
+  rally.frames++;
+
+  const playerMoving =
+    keys["ArrowLeft"] || keys["a"] || keys["A"] ||
+    keys["ArrowRight"] || keys["d"] || keys["D"] ||
+    keys["ArrowUp"] || keys["w"] || keys["W"] ||
+    keys["ArrowDown"] || keys["s"] || keys["S"];
+
+  // Base rally drain: both players slowly get tired as the rally goes longer.
+  player.stamina = Math.max(0, player.stamina - 0.00075);
+  ai.stamina = Math.max(0, ai.stamina - 0.00075);
+
+  // Moving costs extra stamina.
+  if (playerMoving) player.stamina = Math.max(0, player.stamina - 0.00055);
+
+  // CPU spends stamina when actively chasing an incoming shot.
+  if (ball.vy < 0 && ball.shotOwner === "player") {
+    ai.stamina = Math.max(0, ai.stamina - 0.00065);
+  }
+
+  // Apply stamina to actual movement speed.
+  player.speed = player.baseSpeed * staminaSpeedMultiplier(player);
+  ai.speed = ai.baseSpeed * staminaSpeedMultiplier(ai);
+}
+
+function spendHitStamina(who) {
+  // Each swing costs a little stamina, so long rallies slow both players.
+  if (who === "player") {
+    player.stamina = Math.max(0, player.stamina - 0.045);
+  } else {
+    ai.stamina = Math.max(0, ai.stamina - 0.045);
+  }
+}
+
+function movePlayer() {
+  let dx = 0;
+  let dy = 0;
+
+  if (keys["ArrowLeft"] || keys["a"] || keys["A"]) dx--;
+  if (keys["ArrowRight"] || keys["d"] || keys["D"]) dx++;
+  if (keys["ArrowUp"] || keys["w"] || keys["W"]) dy--;
+  if (keys["ArrowDown"] || keys["s"] || keys["S"]) dy++;
+
+  const len = Math.hypot(dx, dy) || 1;
+  player.x += (dx / len) * player.speed;
+  player.y += (dy / len) * player.speed;
+
+  player.x = clamp(player.x, court.x + 30, court.x + court.w - 30);
+
+  // Player can now stand and move behind the bottom baseline.
+  player.y = clamp(player.y, netY + 35, court.y + court.h + 34);
+}
+
+function predictBallXAtY(targetY) {
+  if (Math.abs(ball.vy) < 0.1) return ball.x;
+
+  const frames = (targetY - ball.y) / ball.vy;
+  if (frames < 0 || frames > 90) return ball.x;
+
+  let predictedX = ball.x + ball.vx * frames;
+
+  // Reflect off side bounds so CPU predicts angled shots better.
+  const left = court.x + 10;
+  const right = court.x + court.w - 10;
+
+  while (predictedX < left || predictedX > right) {
+    if (predictedX < left) predictedX = left + (left - predictedX);
+    if (predictedX > right) predictedX = right - (predictedX - right);
+  }
+
+  return predictedX;
+}
+
+function moveAI() {
+  let targetX = court.x + court.w / 2;
+
+  // CPU can stand behind the top baseline.
+  const cpuBaselineY = court.y - 12;
+  let targetY = cpuBaselineY;
+
+  if (state === "play" && ball.vy < 0) {
+    // Smarter CPU: predict where the ball will be near its hitting zone
+    // instead of only chasing the current ball position.
+    const hitZoneY = court.y + 38;
+    targetX = predictBallXAtY(hitZoneY);
+    targetY = clamp(hitZoneY - 25, court.y - 35, court.y + 65);
+  } else {
+    // Recover to center when not receiving.
+    targetX = court.x + court.w / 2;
+    targetY = cpuBaselineY;
+  }
+
+  const dx = targetX - ai.x;
+  const dy = targetY - ai.y;
+  const dist = Math.hypot(dx, dy) || 1;
+
+  if (dist > 2) {
+    ai.x += (dx / dist) * ai.speed;
+    ai.y += (dy / dist) * ai.speed;
+  }
+
+  ai.x = clamp(ai.x, court.x + 24, court.x + court.w - 24);
+  ai.y = clamp(ai.y, court.y - 38, court.y + 82);
+
+  // Slightly bigger hit window so CPU handles easy shots better.
+  if (state === "play" && ball.vy < 0 && !ball.mustBounceBeforeAI && distance(ball, ai) < 86) {
+    aiHit();
+  }
+}
+
+function playerHit() {
+  if (matchOver) return;
+
+  // Space/tap still works, but swipe gives better aiming.
+  if (state === "serve" && server === "player") {
+    performPlayerServe(null);
+    return;
+  }
+
+  if (state !== "play") return;
+
+  if (ball.vy > 0 && !ball.mustBounceBeforePlayer && distance(ball, player) < 70) {
+    hitBallFromPlayer(null);
+  }
+}
+
+function performPlayerServe(swipeShot) {
+  state = "play";
+  message = "";
+  ball.x = player.x;
+  ball.y = player.y - 28;
+
+  const shot = swipeShot || { dx: 0, dy: -130, power: 0.55 };
+  const normalized = normalizeSwipeForPlayer(shot);
+
+  ball.vx = normalized.aimX;
+  ball.vy = normalized.aimY;
+  ball.spin = ball.vx * 0.04;
+
+  ball.z = 0;
+  ball.vz = 6.8;
+  ball.bounceGravity = 0.58;
+  ball.bouncePower = 0.38;
+  ball.mustBounceBeforeAI = true;
+  ball.mustBounceBeforePlayer = false;
+
+  startShot("player");
+  spendHitStamina("player");
+  player.swingTimer = 12;
+}
+
+function hitBallFromPlayer(swipeShot) {
+  const shot = swipeShot || swipe.queued;
+  const normalized = normalizeSwipeForPlayer(shot);
+
+  ball.vx = normalized.aimX;
+  ball.vy = normalized.aimY;
+  ball.spin = ball.vx * 0.05;
+
+  // Keep the lower tennis arc from the previous version.
+  ball.z = 0;
+  ball.vz = 6.4;
+  ball.bounceGravity = 0.62;
+  ball.bouncePower = 0.38;
+  ball.mustBounceBeforeAI = true;
+  ball.mustBounceBeforePlayer = false;
+
+  startShot("player");
+  spendHitStamina("player");
+  player.swingTimer = 12;
+  message = "";
+  swipe.queued = null;
+}
+
+function normalizeSwipeForPlayer(shot) {
+  // Swipe direction controls aim.
+  // Drag upward to hit toward CPU. Drag left/right to aim cross-court.
+  if (!shot) {
+    const aim = clamp((ball.x - player.x) * 0.08, -5.2, 5.2);
+    return {
+      aimX: aim,
+      aimY: -clamp(8.3 + Math.abs(aim) * 0.25, 8.2, 10.4)
+    };
+  }
+
+  const dx = clamp(shot.dx, -220, 220);
+  const dy = clamp(shot.dy, -260, 260);
+  const power = clamp(shot.power || 0.5, 0.25, 1);
+
+  // Upward swipe is a normal shot. If player swipes sideways, still send it upward.
+  const upwardStrength = Math.max(70, Math.abs(dy));
+  const aimX = clamp(dx * 0.032, -6.4, 6.4);
+  const aimY = -clamp(7.4 + power * 4.0 + upwardStrength * 0.004, 7.8, 11.3);
+
+  return { aimX, aimY };
+}
+
+function autoPlayerHit() {
+  if (state === "play" && ball.vy > 0 && !ball.mustBounceBeforePlayer && distance(ball, player) < 54) {
+    hitBallFromPlayer(swipe.queued);
+  }
+}
+
+function trySwipeShot(shot) {
+  if (matchOver) return;
+
+  // Player serve: swipe releases the serve.
+  if (state === "serve" && server === "player") {
+    performPlayerServe(shot);
+    return;
+  }
+
+  // Rally: if ball is near, hit immediately. If not, queue the swipe briefly.
+  if (state === "play") {
+    swipe.queued = shot;
+
+    if (ball.vy > 0 && !ball.mustBounceBeforePlayer && distance(ball, player) < 95) {
+      hitBallFromPlayer(shot);
+    } else {
+      message = "Swipe queued...";
+      setTimeout(() => {
+        if (swipe.queued === shot) {
+          swipe.queued = null;
+          if (message === "Swipe queued...") message = "";
+        }
+      }, 850);
+    }
+  }
+}
+
+function aiHit() {
+  // Smarter CPU shot selection:
+  // Usually aims away from the player, sometimes hits safer near the player.
+  const playerIsLeft = player.x < court.x + court.w / 2;
+  const openCourtTarget = playerIsLeft ? court.x + court.w * 0.78 : court.x + court.w * 0.22;
+  const safeTarget = player.x + random(-55, 55);
+  const target = Math.random() < 0.70 ? openCourtTarget : safeTarget;
+
+  const aim = clamp((target - ai.x) * 0.027, -5.4, 5.4);
+
+  ball.vx = aim;
+  ball.vy = clamp(8.5 + Math.random() * 1.8, 8.4, 10.2);
+  ball.spin = ball.vx * 0.05;
+  ball.z = 0;
+  ball.vz = 6.7;
+  ball.bounceGravity = 0.58;
+  ball.bouncePower = 0.38;
+  ball.mustBounceBeforePlayer = true;
+  ball.mustBounceBeforeAI = false;
+  startShot("ai");
+  spendHitStamina("ai");
+  ai.swingTimer = 12;
+}
+
+function serveAI() {
+  state = "play";
+  message = "";
+  ball.x = ai.x;
+  ball.y = ai.y + 28;
+  ball.vx = random(-2.6, 2.6);
+  ball.vy = 9.8;
+  ball.spin = ball.vx * 0.04;
+  ball.z = 0;
+  ball.vz = 6.8;
+  ball.bounceGravity = 0.58;
+  ball.bouncePower = 0.38;
+  ball.mustBounceBeforePlayer = true;
+  ball.mustBounceBeforeAI = false;
+  startShot("ai");
+  spendHitStamina("ai");
+  ai.swingTimer = 12;
+}
+
+function updateServeState() {
+  if (state !== "serve") return;
+
+  if (server === "player") {
+    ball.x = player.x;
+    ball.y = player.y - 28;
+    message = "Swipe up to serve, or press Space.";
+  } else {
+    ball.x = ai.x;
+    ball.y = ai.y + 28;
+    aiServeTimer--;
+
+    if (aiServeTimer > 0) {
+      message = "Computer serving automatically...";
+    } else {
+      serveAI();
+    }
+  }
+}
+
+function updateSlowMotion() {
+  // Slow time only when the CPU's shot is coming toward the player.
+  // The ball slows down, but player movement and swipe input stay normal.
+  const cpuShotComingToPlayer =
+    state === "play" &&
+    ball.shotOwner === "ai" &&
+    ball.vy > 0 &&
+    ball.y > netY - 45 &&
+    ball.y < player.y + 80 &&
+    !ball.shotBouncedIn ? true :
+    state === "play" &&
+    ball.shotOwner === "ai" &&
+    ball.vy > 0 &&
+    ball.y > netY - 45 &&
+    ball.y < player.y + 80;
+
+  slowMo.active = cpuShotComingToPlayer;
+
+  if (slowMo.active) {
+    slowMo.factor = 0.42;
+    slowMo.meter = Math.min(1, slowMo.meter + 0.08);
+  } else {
+    slowMo.factor = 1;
+    slowMo.meter = Math.max(0, slowMo.meter - 0.06);
+  }
+}
+
+function currentBallTimeScale() {
+  return slowMo.active ? slowMo.factor : 1;
+}
+
+function updateBall() {
+  if (state !== "play") return;
+
+  ball.trail.push({ x: ball.x, y: ball.y, z: ball.z });
+  if (ball.trail.length > 8) ball.trail.shift();
+
+  const timeScale = currentBallTimeScale();
+
+  ball.x += ball.vx * timeScale;
+  ball.y += ball.vy * timeScale;
+  ball.vx += ball.spin * 0.02 * timeScale;
+  ball.vx *= Math.pow(0.998, timeScale);
+
+  // Visual bounce height. The ball travels on the court with x/y,
+  // and z makes it look like it is bouncing above the court.
+  ball.z += ball.vz * timeScale;
+  ball.vz -= (ball.bounceGravity || 0.42) * timeScale;
+
+  if (ball.z <= 0) {
+    ball.z = 0;
+    ball.bounceFlash = 10;
+
+    // OUT RULE:
+    // Players may stand behind the baseline, but if the BALL bounces past
+    // the second/back line of the court, it is out.
+    const reachedOpponentSide =
+      (ball.shotOwner === "player" && ball.y < netY) ||
+      (ball.shotOwner === "ai" && ball.y > netY);
+
+    // Important fix:
+    // The visual bounce may touch the ground before the ball reaches the other side.
+    // Do NOT score that early. Only score/check landing after it reaches opponent side.
+    if (reachedOpponentSide && !ball.landingChecked) {
+      ball.landingChecked = true;
+
+      const landedInsideCourt =
+        ball.y >= court.y &&
+        ball.y <= court.y + court.h &&
+        ball.x >= court.x &&
+        ball.x <= court.x + court.w;
+
+      if (!landedInsideCourt) {
+        awardOutPoint();
+        return;
+      }
+
+      // Good bounce in the opponent court.
+      // If receiver misses after this, hitter wins.
+      ball.shotBouncedIn = true;
+
+      if (ball.shotOwner === "player") ball.mustBounceBeforeAI = false;
+      if (ball.shotOwner === "ai") ball.mustBounceBeforePlayer = false;
+    }
+
+    ball.vz = Math.abs(ball.vz) * (ball.bouncePower || 0.55);
+
+    // Stop tiny endless bounces.
+    if (ball.vz < 1.6) ball.vz = 0;
+  }
+
+  if (ball.bounceFlash > 0) ball.bounceFlash--;
+
+  // Side-out is checked when the ball bounces.
+  // This lets players reach balls, but the landing still must be inside the lines.
+
+  // Net faults are disabled for now so rallies do not randomly stop mid-point.
+  // The net is now visual only.
+
+  // Backup rule: if the ball flies far past the receiver after a valid shot,
+  // the hitter wins the point.
+  if (ball.y < court.y - 130 && ball.vy < 0) {
+    // Ball went past CPU. If your shot was already marked in, you win.
+    // If it was never marked in, it was long/out.
+    awardReceiverMissPoint();
+    return;
+  }
+  if (ball.y > court.y + court.h + 130 && ball.vy > 0) {
+    // Ball went past player. If CPU's shot was already marked in, CPU wins.
+    // If it was never marked in, CPU hit it long/out.
+    awardReceiverMissPoint();
+    return;
+  }
+}
+
+function update() {
+  if (player.swingTimer > 0) player.swingTimer--;
+  if (ai.swingTimer > 0) ai.swingTimer--;
+
+  if (!matchOver) {
+    updateStamina();
+    movePlayer();
+    moveAI();
+    updateServeState();
+    updateSlowMotion();
+    autoPlayerHit();
+    updateBall();
+  }
+}
+
+function drawCourt() {
+  // Court base
+  ctx.fillStyle = "#1d8a43";
+  ctx.fillRect(court.x, court.y, court.w, court.h);
+
+  // Make the CPU end more visible.
+  ctx.fillStyle = "#238f4a";
+  ctx.fillRect(court.x, court.y, court.w, court.h / 2);
+
+  // Behind-baseline playable zones.
+  ctx.fillStyle = "rgba(255,255,255,.07)";
+  ctx.fillRect(court.x, court.y - 34, court.w, 34);
+  ctx.fillRect(court.x, court.y + court.h, court.w, 42);
+
+  // Slightly darker player side.
+  ctx.fillStyle = "#1b7d3d";
+  ctx.fillRect(court.x, netY, court.w, court.h / 2);
+
+  // Doubles alleys
+  ctx.fillStyle = "rgba(0,0,0,.08)";
+  ctx.fillRect(court.x, court.y, 65, court.h);
+  ctx.fillRect(court.x + court.w - 65, court.y, 65, court.h);
+
+  // Highlight CPU baseline area.
+  ctx.fillStyle = "rgba(255,255,255,.10)";
+  ctx.fillRect(court.x, court.y, court.w, 72);
+
+  ctx.strokeStyle = "white";
+  ctx.lineWidth = 4;
+  ctx.strokeRect(court.x, court.y, court.w, court.h);
+
+  ctx.lineWidth = 3;
+  line(court.x + 65, court.y, court.x + 65, court.y + court.h);
+  line(court.x + court.w - 65, court.y, court.x + court.w - 65, court.y + court.h);
+  line(court.x + 65, court.y + court.h * 0.25, court.x + court.w - 65, court.y + court.h * 0.25);
+  line(court.x + 65, court.y + court.h * 0.75, court.x + court.w - 65, court.y + court.h * 0.75);
+  line(court.x + court.w / 2, court.y + court.h * 0.25, court.x + court.w / 2, court.y + court.h * 0.75);
+
+  // Extra thick CPU baseline
+  ctx.strokeStyle = "#fff3a3";
+  ctx.lineWidth = 6;
+  line(court.x, court.y, court.x + court.w, court.y);
+
+  // Net
+  ctx.strokeStyle = "#1a1a1a";
+  ctx.lineWidth = 8;
+  line(court.x - 8, netY, court.x + court.w + 8, netY);
+
+  ctx.strokeStyle = "rgba(255,255,255,.75)";
+  ctx.lineWidth = 2;
+  for (let x = court.x; x <= court.x + court.w; x += 22) {
+    line(x, netY - 6, x + 14, netY + 6);
+  }
+
+  // Side labels
+  ctx.fillStyle = "rgba(255,255,255,.85)";
+  ctx.font = "bold 20px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("CPU BACKCOURT", court.x + court.w / 2, court.y + 28);
+  ctx.fillText("YOUR BACKCOURT", court.x + court.w / 2, court.y + court.h - 18);
+  ctx.textAlign = "left";
+}
+
+function drawStaminaBar(p, isAI) {
+  const barW = 52;
+  const barH = 7;
+  const x = p.x - barW / 2;
+  const y = p.y - 48;
+
+  // Label
+  ctx.fillStyle = "rgba(0,0,0,.55)";
+  ctx.fillRect(x - 2, y - 15, barW + 4, barH + 18);
+
+  ctx.fillStyle = "white";
+  ctx.font = "bold 10px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText(isAI ? "CPU STAMINA" : "YOUR STAMINA", p.x, y - 4);
+  ctx.textAlign = "left";
+
+  // Bar background
+  ctx.fillStyle = "rgba(255,255,255,.28)";
+  ctx.fillRect(x, y, barW, barH);
+
+  // Bar fill: green when high, yellow mid, red low.
+  if (p.stamina > 0.55) ctx.fillStyle = "#48ff60";
+  else if (p.stamina > 0.25) ctx.fillStyle = "#ffd93d";
+  else ctx.fillStyle = "#ff4b4b";
+
+  ctx.fillRect(x, y, barW * p.stamina, barH);
+
+  ctx.strokeStyle = "white";
+  ctx.lineWidth = 1;
+  ctx.strokeRect(x, y, barW, barH);
+}
+
+function drawHuman(p, isAI) {
+  const swing = p.swingTimer > 0;
+  const px = p.x;
+  const py = p.y;
+  const facing = isAI ? 1 : -1;
+
+  ctx.fillStyle = "rgba(0,0,0,.25)";
+  ctx.beginPath();
+  ctx.ellipse(px, py + 20, 20, 8, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#202020";
+  ctx.lineWidth = 6;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(px - 7, py + 8);
+  ctx.lineTo(px - 12, py + 20);
+  ctx.moveTo(px + 7, py + 8);
+  ctx.lineTo(px + 12, py + 20);
+  ctx.stroke();
+
+  ctx.fillStyle = p.color;
+  ctx.beginPath();
+  ctx.arc(px, py, p.r, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#ffd7b0";
+  ctx.beginPath();
+  ctx.arc(px, py - 20, 11, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.fillStyle = "#3b2214";
+  ctx.beginPath();
+  ctx.arc(px, py - 25, 10, Math.PI, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "#ffd7b0";
+  ctx.lineWidth = 6;
+  ctx.beginPath();
+  ctx.moveTo(px - 13, py - 1);
+  ctx.lineTo(px - 22, py + 8);
+  ctx.moveTo(px + 13, py - 1);
+  ctx.lineTo(px + 20 + (swing ? facing * 14 : 0), py - 6 + (swing ? facing * -4 : 0));
+  ctx.stroke();
+
+  const rx = px + 28 + (swing ? facing * 15 : 0);
+  const ry = py - 10 + (swing ? facing * -5 : 0);
+
+  ctx.strokeStyle = "#653b1f";
+  ctx.lineWidth = 4;
+  line(px + 18, py - 4, rx, ry);
+
+  ctx.strokeStyle = "#f1f1f1";
+  ctx.lineWidth = 3;
+  ctx.beginPath();
+  ctx.ellipse(rx + 7, ry - 2, 10, 15, 0.4, 0, Math.PI * 2);
+  ctx.stroke();
+
+  drawStaminaBar(p, isAI);
+}
+
+function drawBall() {
+  // Shadow stays on the court. Ball is drawn above it using ball.z.
+  const shadowSize = clamp(1 - ball.z / 70, 0.35, 1);
+  ctx.fillStyle = "rgba(0,0,0,.25)";
+  ctx.beginPath();
+  ctx.ellipse(ball.x, ball.y + 4, ball.r * 1.25 * shadowSize, ball.r * 0.55 * shadowSize, 0, 0, Math.PI * 2);
+  ctx.fill();
+
+  // Small ring when the ball actually bounces on the court.
+  if (ball.bounceFlash > 0) {
+    const ring = 16 - ball.bounceFlash;
+    ctx.strokeStyle = `rgba(255,255,255,${ball.bounceFlash / 14})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.ellipse(ball.x, ball.y + 4, 10 + ring, 4 + ring * 0.35, 0, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+
+  for (let i = 0; i < ball.trail.length; i++) {
+    const t = ball.trail[i];
+    const trailY = t.y - (t.z || 0);
+    ctx.fillStyle = `rgba(240,255,80,${i / ball.trail.length * 0.35})`;
+    ctx.beginPath();
+    ctx.arc(t.x, trailY, ball.r - 2, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  const drawY = ball.y - ball.z;
+  const drawRadius = ball.r + ball.z * 0.015;
+
+  ctx.fillStyle = "#eaff31";
+  ctx.beginPath();
+  ctx.arc(ball.x, drawY, drawRadius, 0, Math.PI * 2);
+  ctx.fill();
+
+  ctx.strokeStyle = "rgba(255,255,255,.8)";
+  ctx.lineWidth = 2;
+  ctx.beginPath();
+  ctx.arc(ball.x - 2, drawY, drawRadius * 0.55, -1.2, 1.2);
+  ctx.stroke();
+  ctx.beginPath();
+  ctx.arc(ball.x + 2, drawY, drawRadius * 0.55, 1.9, 4.4);
+  ctx.stroke();
+}
+
+function drawSwipeAim() {
+  if (!swipe.active) return;
+
+  const dx = swipe.currentX - swipe.startX;
+  const dy = swipe.currentY - swipe.startY;
+  const len = Math.hypot(dx, dy);
+
+  if (len < 8) return;
+
+  const maxLen = 150;
+  const scale = Math.min(1, maxLen / len);
+  const endX = swipe.startX + dx * scale;
+  const endY = swipe.startY + dy * scale;
+
+  ctx.strokeStyle = "rgba(255,255,255,.9)";
+  ctx.lineWidth = 5;
+  ctx.lineCap = "round";
+  ctx.beginPath();
+  ctx.moveTo(swipe.startX, swipe.startY);
+  ctx.lineTo(endX, endY);
+  ctx.stroke();
+
+  // Arrow head
+  const angle = Math.atan2(endY - swipe.startY, endX - swipe.startX);
+  ctx.beginPath();
+  ctx.moveTo(endX, endY);
+  ctx.lineTo(endX - 16 * Math.cos(angle - 0.5), endY - 16 * Math.sin(angle - 0.5));
+  ctx.moveTo(endX, endY);
+  ctx.lineTo(endX - 16 * Math.cos(angle + 0.5), endY - 16 * Math.sin(angle + 0.5));
+  ctx.stroke();
+
+  ctx.fillStyle = "rgba(0,0,0,.55)";
+  ctx.fillRect(swipe.startX - 70, swipe.startY - 42, 140, 28);
+  ctx.fillStyle = "white";
+  ctx.font = "bold 14px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("Release to hit", swipe.startX, swipe.startY - 23);
+  ctx.textAlign = "left";
+}
+
+function drawSlowMotionOverlay() {
+  if (slowMo.meter <= 0.01) return;
+
+  ctx.save();
+  ctx.globalAlpha = slowMo.meter;
+
+  // Light blue tint over player side during slow motion.
+  ctx.fillStyle = "rgba(90, 190, 255, .16)";
+  ctx.fillRect(court.x, netY, court.w, court.y + court.h - netY + 42);
+
+  ctx.fillStyle = "rgba(0,0,0,.55)";
+  ctx.fillRect(canvas.width / 2 - 125, 72, 250, 34);
+
+  ctx.fillStyle = "white";
+  ctx.font = "bold 18px Arial";
+  ctx.textAlign = "center";
+  ctx.fillText("SLOW-MO: SWIPE NOW", canvas.width / 2, 95);
+  ctx.textAlign = "left";
+
+  ctx.restore();
+}
+
+function drawHUD() {
+  ctx.fillStyle = "rgba(0,0,0,.55)";
+  ctx.fillRect(20, 15, 880, 44);
+
+  ctx.fillStyle = "white";
+  ctx.font = "bold 20px Arial";
+  ctx.fillText(`Games  YOU ${score.playerGames} - ${score.aiGames} CPU`, 35, 44);
+  ctx.fillText(`Points: ${scoreText()}`, 350, 44);
+  ctx.fillText(`Server: ${server === "player" ? "YOU" : "CPU"}`, 650, 44);
+  ctx.fillText(`CPU Speed: ${ai.speed.toFixed(1)}`, 770, 44);
+  ctx.font = "bold 13px Arial";
+  ctx.fillText(`Stamina  YOU ${Math.round(player.stamina * 100)}% | CPU ${Math.round(ai.stamina * 100)}%`, 560, 61);
+
+  // Tiny debug-style scoring status, useful while testing.
+  ctx.font = "bold 13px Arial";
+  ctx.fillText(`Shot: ${ball.shotOwner === "player" ? "YOU" : ball.shotOwner === "ai" ? "CPU" : "-"}`, 770, 61);
+
+  if (message && !matchOver) {
+    ctx.fillStyle = "rgba(0,0,0,.58)";
+    ctx.fillRect(220, 250, 480, 70);
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+    ctx.font = "bold 25px Arial";
+    ctx.fillText(message, canvas.width / 2, 293);
+    ctx.textAlign = "left";
+  }
+
+  if (matchOver) {
+    ctx.fillStyle = "rgba(0,0,0,.72)";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = "white";
+    ctx.textAlign = "center";
+    ctx.font = "bold 52px Arial";
+    ctx.fillText(message, canvas.width / 2, 245);
+    ctx.font = "22px Arial";
+    ctx.fillText("Press R to restart", canvas.width / 2, 292);
+    ctx.textAlign = "left";
+  }
+}
+
+function draw() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  ctx.fillStyle = "#0e5529";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  drawCourt();
+  drawHuman(ai, true);
+  drawHuman(player, false);
+  drawBall();
+  drawSwipeAim();
+  drawSlowMotionOverlay();
+  drawHUD();
+}
+
+function loop() {
+  update();
+  draw();
+  requestAnimationFrame(loop);
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function distance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function random(min, max) {
+  return min + Math.random() * (max - min);
+}
+
+function line(x1, y1, x2, y2) {
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+}
+
+function canvasPoint(event) {
+  const rect = canvas.getBoundingClientRect();
+  const clientX = event.clientX ?? (event.touches && event.touches[0]?.clientX);
+  const clientY = event.clientY ?? (event.touches && event.touches[0]?.clientY);
+  return {
+    x: (clientX - rect.left) * (canvas.width / rect.width),
+    y: (clientY - rect.top) * (canvas.height / rect.height)
+  };
+}
+
+function startSwipe(event) {
+  event.preventDefault();
+  canvas.focus();
+  const p = canvasPoint(event);
+  swipe.active = true;
+  swipe.startX = p.x;
+  swipe.startY = p.y;
+  swipe.currentX = p.x;
+  swipe.currentY = p.y;
+}
+
+function moveSwipe(event) {
+  if (!swipe.active) return;
+  event.preventDefault();
+  const p = canvasPoint(event);
+  swipe.currentX = p.x;
+  swipe.currentY = p.y;
+}
+
+function endSwipe(event) {
+  if (!swipe.active) return;
+  event.preventDefault();
+
+  const dx = swipe.currentX - swipe.startX;
+  const dy = swipe.currentY - swipe.startY;
+  const distance = Math.hypot(dx, dy);
+
+  swipe.active = false;
+
+  if (distance < 15) return;
+
+  trySwipeShot({
+    dx,
+    dy,
+    power: clamp(distance / 170, 0.25, 1)
+  });
+}
+
+canvas.addEventListener("pointerdown", startSwipe);
+canvas.addEventListener("pointermove", moveSwipe);
+canvas.addEventListener("pointerup", endSwipe);
+canvas.addEventListener("pointercancel", () => swipe.active = false);
+canvas.addEventListener("pointerleave", () => {
+  swipe.active = false;
+});
+
+window.addEventListener("keydown", (e) => {
+  const gameKeys = ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", " ", "w", "W", "a", "A", "s", "S", "d", "D"];
+  if (gameKeys.includes(e.key)) e.preventDefault();
+
+  keys[e.key] = true;
+
+  if (e.key === " ") {
+    playerHit();
+  }
+
+  if (e.key === "r" || e.key === "R") {
+    resetMatch();
+  }
+});
+
+window.addEventListener("keyup", (e) => {
+  keys[e.key] = false;
+});
+
+function holdButton(id, key) {
+  const btn = document.getElementById(id);
+
+  btn.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    keys[key] = true;
+    try { btn.setPointerCapture(e.pointerId); } catch (_) {}
+  });
+
+  btn.addEventListener("pointerup", (e) => {
+    e.preventDefault();
+    keys[key] = false;
+  });
+
+  btn.addEventListener("pointercancel", () => keys[key] = false);
+  btn.addEventListener("pointerleave", () => keys[key] = false);
+}
+
+holdButton("left", "ArrowLeft");
+holdButton("right", "ArrowRight");
+holdButton("up", "ArrowUp");
+holdButton("down", "ArrowDown");
+
+document.getElementById("hit").addEventListener("pointerdown", playerHit);
+document.getElementById("restart").addEventListener("click", resetMatch);
+
+resetMatch();
+loop();
+</script>
 </body>
 </html>
